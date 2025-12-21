@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>UPL Manager</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .container { display: flex; gap: 20px; flex-wrap: wrap; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); flex: 1; min-width: 300px; }
+        h2, h3 { border-bottom: 2px solid #ddd; padding-bottom: 10px; color: #333; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .form-box { background: #e9ecef; padding: 15px; margin-top: 15px; border-radius: 5px; }
+        button { cursor: pointer; background: #28a745; color: white; border: none; padding: 5px 10px; border-radius: 3px; }
+        button.delete { background: #dc3545; }
+        button.edit { background: #ffc107; color: black; } /* Стиль для жовтої кнопки */
+        input, select { padding: 5px; margin-right: 5px; border: 1px solid #ccc; border-radius: 3px; }
+        .logout-btn { background:#6c757d; color:white; border:none; cursor:pointer; padding: 5px 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>⚽ УПЛ: Панель Керування</h1>
+        <div>
+            Ви увійшли як: <b sec:authentication="name"></b> 
+            <span sec:authentication="principal.authorities"></span>
+            <form th:action="@{/logout}" method="post" style="display:inline; margin-left: 10px;">
+                <input type="submit" value="Вийти" class="logout-btn"/>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2>🏆 Клуби</h2>
+            <table>
+                <tr><th>ID</th><th>Назва</th><th sec:authorize="hasRole('ADMIN')">Дії</th></tr>
+                <tr th:each="c : ${clubs}">
+                    <td th:text="${c.id}"></td>
+                    <td th:text="${c.name}"></td>
+                    <td sec:authorize="hasRole('ADMIN')">
+                        <a th:href="@{/club/edit/{id}(id=${c.id})}" style="text-decoration:none;">
+                            <button class="edit" type="button">✎</button>
+                        </a>
+                        <form th:action="@{/club/delete/{id}(id=${c.id})}" method="post" style="display:inline;">
+                            <button class="delete" type="submit">X</button>
+                        </form>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="form-box" sec:authorize="hasRole('ADMIN')">
+                <form th:action="@{/club/new}" method="post">
+                    <input type="text" name="name" placeholder="Новий клуб" required>
+                    <button type="submit">Додати</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎭 Амплуа</h2>
+            <table>
+                <tr><th>ID</th><th>Назва</th><th sec:authorize="hasRole('ADMIN')">Дії</th></tr>
+                <tr th:each="a : ${ampluas}">
+                    <td th:text="${a.id}"></td>
+                    <td th:text="${a.name}"></td>
+                    <td sec:authorize="hasRole('ADMIN')">
+                        <a th:href="@{/amplua/edit/{id}(id=${a.id})}" style="text-decoration:none;">
+                            <button class="edit" type="button">✎</button>
+                        </a>
+                        <form th:action="@{/amplua/delete/{id}(id=${a.id})}" method="post" style="display:inline;">
+                            <button class="delete" type="submit">X</button>
+                        </form>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="form-box" sec:authorize="hasRole('ADMIN')">
+                <form th:action="@{/amplua/new}" method="post">
+                    <input type="text" name="name" placeholder="Нове амплуа" required>
+                    <button type="submit">Додати</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h2>🏃 Спортсмени</h2>
+        <table>
+            <tr><th>ID</th><th>Ім'я</th><th>Клуб</th><th>Амплуа</th><th sec:authorize="hasRole('ADMIN')">Дії</th></tr>
+            <tr th:each="s : ${sportsmen}">
+                <td th:text="${s.id}"></td>
+                <td th:text="${s.name}"></td>
+                <td th:text="${s.club_name}"></td>
+                <td th:text="${s.amplua_name}"></td>
+                <td sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/sportsman/edit/{id}(id=${s.id})}" style="text-decoration:none;">
+                        <button class="edit" type="button">✎</button>
+                    </a>
+                    <form th:action="@{/sportsman/delete/{id}(id=${s.id})}" method="post" style="display:inline;">
+                        <button class="delete" type="submit">X</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+
+        <div class="form-box" sec:authorize="hasRole('ADMIN')">
+            <h3>Додати трансфер:</h3>
+            <form th:action="@{/sportsman/new}" method="post">
+                <input type="text" name="name" placeholder="Ім'я спортсмена" required>
+                
+                <select name="clubId">
+                    <option th:each="c : ${clubs}" th:value="${c.id}" th:text="${c.name}"></option>
+                </select>
+
+                <select name="ampluaId">
+                    <option th:each="a : ${ampluas}" th:value="${a.id}" th:text="${a.name}"></option>
+                </select>
+
+                <button type="submit">Додати спортсмена</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Вхід у систему</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); /* Гарний синій градієнт */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            margin-bottom: 30px;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box; /* Щоб padding не ламав ширину */
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #1e3c72;
+            outline: none;
+            box-shadow: 0 0 5px rgba(30, 60, 114, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: linear-gradient(to right, #2a5298, #1e3c72);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .links {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 10px;
+            background-color: #ffebee;
+            color: #c62828;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .logout-msg {
+            padding: 10px;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border: 1px solid #c8e6c9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Вхід</h2>
+
+        <div th:if="${param.error}" class="alert">
+            Невірний логін або пароль!
+        </div>
+
+        <div th:if="${param.logout}" class="logout-msg">
+            Ви успішно вийшли з системи.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="input-group">
+                <label>Логін</label>
+                <input type="text" name="username" placeholder="Введіть ваш логін" required autofocus/>
+            </div>
+
+            <div class="input-group">
+                <label>Пароль</label>
+                <input type="password" name="password" placeholder="Введіть ваш пароль" required/>
+            </div>
+
+            <button type="submit">Увійти</button>
+        </form>
+
+        <div class="links">
+            Немає акаунту? <a href="/register">Зареєструватися</a>
+        </div>
+    </div>
+
+</body>
+</html>

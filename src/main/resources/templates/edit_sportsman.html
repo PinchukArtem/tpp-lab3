@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Редагування спортсмена</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 { color: #333; margin-bottom: 20px; }
+        label { display: block; text-align: left; margin-bottom: 5px; color: #555; font-weight: bold; }
+        input, select {
+            width: 100%; padding: 10px; margin-bottom: 15px;
+            border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;
+            background-color: #fff;
+        }
+        button {
+            width: 100%; padding: 10px; background: #28a745; color: white;
+            border: none; border-radius: 5px; font-size: 16px; cursor: pointer; transition: 0.3s;
+            margin-top: 10px;
+        }
+        button:hover { background: #218838; }
+        .cancel-link { display: block; margin-top: 15px; color: #1e3c72; text-decoration: none; }
+        .cancel-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🏃 Редагувати Гравця</h2>
+        <form th:action="@{/sportsman/update}" method="post">
+            <input type="hidden" name="id" th:value="${sportsman.id}"/>
+            
+            <label>Ім'я спортсмена:</label>
+            <input type="text" name="name" th:value="${sportsman.name}" required/>
+            
+            <label>Клуб:</label>
+            <select name="clubId">
+                <option th:each="c : ${clubs}" 
+                        th:value="${c.id}" 
+                        th:text="${c.name}"
+                        th:selected="${c.id == sportsman.club_id}"></option>
+            </select>
+
+            <label>Амплуа:</label>
+            <select name="ampluaId">
+                <option th:each="a : ${ampluas}" 
+                        th:value="${a.id}" 
+                        th:text="${a.name}"
+                        th:selected="${a.id == sportsman.amplua_id}"></option>
+            </select>
+
+            <button type="submit">Зберегти зміни</button>
+        </form>
+        <a href="/" class="cancel-link">Скасувати та повернутися</a>
+    </div>
+</body>
+</html>
